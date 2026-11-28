@@ -1,0 +1,101 @@
+{
+  "app/build.gradle.kts": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.5196683,
+    "ast_hash": "6c02a8547aba3697e6b2b705832e54e8",
+    "semantic_hash": "6c02a8547aba3697e6b2b705832e54e8"
+  },
+  "app/google-services.json": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.5197606,
+    "ast_hash": "dfe4bee484190f29f25cc059f0d626f0",
+    "semantic_hash": "dfe4bee484190f29f25cc059f0d626f0",
+    "ast_empty": true
+  },
+  "app/src/main/java/com/d2cfood/app/MainActivity.kt": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.519765,
+    "ast_hash": "aaa1ad8e7a2de293641eddb0fc253679",
+    "semantic_hash": "aaa1ad8e7a2de293641eddb0fc253679"
+  },
+  "app/src/main/java/com/d2cfood/app/data/Repositories.kt": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.5198872,
+    "ast_hash": "e904da92ab90d63bfa24247b8388ee36",
+    "semantic_hash": "e904da92ab90d63bfa24247b8388ee36"
+  },
+  "app/src/main/java/com/d2cfood/app/data/demo/DemoRepositories.kt": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.5200124,
+    "ast_hash": "79bd80d8bc2f874161f2d075d9750c1b",
+    "semantic_hash": "79bd80d8bc2f874161f2d075d9750c1b"
+  },
+  "app/src/main/java/com/d2cfood/app/data/firebase/FirebaseRepositories.kt": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.5201447,
+    "ast_hash": "c941e6942af4d3eca74c2c4cc43dcc20",
+    "semantic_hash": "c941e6942af4d3eca74c2c4cc43dcc20"
+  },
+  "app/src/main/java/com/d2cfood/app/data/firebase/FirestoreModels.kt": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.5202763,
+    "ast_hash": "dbda9c09669eb57a4416a4f23e59f1d4",
+    "semantic_hash": "dbda9c09669eb57a4416a4f23e59f1d4"
+  },
+  "app/src/main/java/com/d2cfood/app/domain/Models.kt": {
+    "mtime": 1795801695.4400089,
+    "seen": 1795848037.5204089,
+    "ast_hash": "ec1215793acf07924ea52ac5a356dbed",
+    "semantic_hash": "ec1215793acf07924ea52ac5a356dbed"
+  },
+  "app/src/test/java/com/d2cfood/app/domain/PricingCalculatorTest.kt": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.5205345,
+    "ast_hash": "9e2ea310ac3bcbc70b48e7ef759fd236",
+    "semantic_hash": "9e2ea310ac3bcbc70b48e7ef759fd236"
+  },
+  "build.gradle.kts": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.5206583,
+    "ast_hash": "8900efbe8e4576224fdecc48fe5a7042",
+    "semantic_hash": "8900efbe8e4576224fdecc48fe5a7042"
+  },
+  "firebase-tests/package.json": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.5207233,
+    "ast_hash": "1d9898b4189f29a9ae667ff92aba1ddf",
+    "semantic_hash": "1d9898b4189f29a9ae667ff92aba1ddf"
+  },
+  "firebase-tests/rules.test.js": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.5207963,
+    "ast_hash": "0459b85e053ea2f834fd7f40ea887942",
+    "semantic_hash": "0459b85e053ea2f834fd7f40ea887942"
+  },
+  "firebase.json": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.5208683,
+    "ast_hash": "1e792169ac021cc94bda1d2780fb23c2",
+    "semantic_hash": "1e792169ac021cc94bda1d2780fb23c2",
+    "ast_empty": true
+  },
+  "firestore.indexes.json": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.520872,
+    "ast_hash": "0b482f267ebef80f64e249824ec4d4e9",
+    "semantic_hash": "0b482f267ebef80f64e249824ec4d4e9",
+    "ast_empty": true
+  },
+  "gradlew": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.5208755,
+    "ast_hash": "794669d78aef1dd5c7d889ef618b311a",
+    "semantic_hash": "794669d78aef1dd5c7d889ef618b311a"
+  },
+  "settings.gradle.kts": {
+    "mtime": 1795801695.4433417,
+    "seen": 1795848037.5209405,
+    "ast_hash": "6e3372c9c5ca97cc3f2fa133379a463c",
+    "semantic_hash": "6e3372c9c5ca97cc3f2fa133379a463c"
+  }
+}

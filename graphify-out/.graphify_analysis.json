@@ -1,0 +1,303 @@
+{
+  "communities": {
+    "0": [
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firestorestorerepository",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firestorestorerepository_menu",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firestorestorerepository_stores",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_kt_flow",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_tomenuitem",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_tostore",
+      "app_src_main_java_com_d2cfood_app_data_repositories",
+      "app_src_main_java_com_d2cfood_app_data_repositories_authrepository_currentuser",
+      "app_src_main_java_com_d2cfood_app_data_repositories_kt_flow",
+      "app_src_main_java_com_d2cfood_app_data_repositories_storerepository",
+      "app_src_main_java_com_d2cfood_app_data_repositories_storerepository_menu",
+      "app_src_main_java_com_d2cfood_app_data_repositories_storerepository_stores",
+      "app_src_main_java_com_d2cfood_app_domain_models_menuitem",
+      "app_src_main_java_com_d2cfood_app_domain_models_store",
+      "await",
+      "awaitclose",
+      "callbackflow",
+      "firebaseauth",
+      "firebasefirestore",
+      "listenerregistration",
+      "userprofilechangerequest"
+    ],
+    "1": [
+      "app_src_main_java_com_d2cfood_app_data_repositories_authrepository",
+      "app_src_main_java_com_d2cfood_app_data_repositories_authrepository_signout",
+      "app_src_main_java_com_d2cfood_app_mainactivity",
+      "app_src_main_java_com_d2cfood_app_mainactivity_d2cfoodapp",
+      "app_src_main_java_com_d2cfood_app_mainactivity_loginscreen",
+      "app_src_main_java_com_d2cfood_app_mainactivity_mainactivity",
+      "app_src_main_java_com_d2cfood_app_mainactivity_mainactivity_hasfirebaseapp",
+      "app_src_main_java_com_d2cfood_app_mainactivity_mainactivity_oncreate",
+      "bundle",
+      "componentactivity",
+      "composable",
+      "dp",
+      "firebaseapp",
+      "items",
+      "launch",
+      "lazycolumn",
+      "modifier",
+      "passwordvisualtransformation",
+      "remembercoroutinescope",
+      "setcontent"
+    ],
+    "2": [
+      "firebase_tests_package",
+      "firebase_tests_package_devdependencies",
+      "firebase_tests_package_devdependencies_chai",
+      "firebase_tests_package_devdependencies_chai_as_promised",
+      "firebase_tests_package_devdependencies_firebase",
+      "firebase_tests_package_devdependencies_firebase_rules_unit_testing",
+      "firebase_tests_package_devdependencies_mocha",
+      "firebase_tests_package_private",
+      "firebase_tests_package_scripts",
+      "firebase_tests_package_scripts_test",
+      "ref_chai",
+      "ref_chai_as_promised",
+      "ref_firebase",
+      "ref_firebase_rules_unit_testing",
+      "ref_mocha"
+    ],
+    "3": [
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demoauthrepository",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demoauthrepository_currentuser",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demoauthrepository_register",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demoauthrepository_signin",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demoauthrepository_signout",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demostorerepository",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demostorerepository_menu",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demostorerepository_stores",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_kt_flow",
+      "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_kt_result",
+      "flowof",
+      "mutablestateflow",
+      "update"
+    ],
+    "4": [
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firebaseauthrepository",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firebaseauthrepository_currentuser",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firebaseauthrepository_readprofile",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firebaseauthrepository_register",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firebaseauthrepository_signin",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firebaseauthrepository_signout",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_kt_result",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_touserprofile",
+      "app_src_main_java_com_d2cfood_app_data_repositories_authrepository_register",
+      "app_src_main_java_com_d2cfood_app_data_repositories_authrepository_signin",
+      "app_src_main_java_com_d2cfood_app_data_repositories_kt_result",
+      "app_src_main_java_com_d2cfood_app_domain_models_userprofile"
+    ],
+    "5": [
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_menuitemdto",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_menuitemdto_todomain",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_storedto",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_storedto_todomain",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_storestatus",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_storestatus_busy",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_storestatus_closed",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_storestatus_open"
+    ],
+    "6": [
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_userdto",
+      "app_src_main_java_com_d2cfood_app_data_firebase_firestoremodels_userdto_todomain",
+      "app_src_main_java_com_d2cfood_app_domain_models",
+      "app_src_main_java_com_d2cfood_app_domain_models_menuitemtype",
+      "app_src_main_java_com_d2cfood_app_domain_models_menuitemtype_multi_optional",
+      "app_src_main_java_com_d2cfood_app_domain_models_menuitemtype_single_required",
+      "app_src_main_java_com_d2cfood_app_domain_models_role",
+      "app_src_main_java_com_d2cfood_app_domain_models_role_customer",
+      "app_src_main_java_com_d2cfood_app_domain_models_role_store_owner"
+    ],
+    "7": [
+      "firebase_tests_rules_test",
+      "firebase_tests_rules_test_baseorder",
+      "firebase_tests_rules_test_fs",
+      "firebase_tests_rules_test_initializetestenvironment_assertsucceeds_assertfails",
+      "firebase_tests_rules_test_path",
+      "firebase_tests_rules_test_rules",
+      "ref_fs",
+      "ref_path"
+    ],
+    "8": [
+      "app_src_test_java_com_d2cfood_app_domain_pricingcalculatortest",
+      "app_src_test_java_com_d2cfood_app_domain_pricingcalculatortest_pricingcalculatortest",
+      "app_src_test_java_com_d2cfood_app_domain_pricingcalculatortest_pricingcalculatortest_discountcannotexceedsubtotal",
+      "app_src_test_java_com_d2cfood_app_domain_pricingcalculatortest_pricingcalculatortest_discountneverappliestoshippingfee",
+      "app_src_test_java_com_d2cfood_app_domain_pricingcalculatortest_pricingcalculatortest_negativeshippingclampstozero",
+      "test"
+    ],
+    "9": [
+      "gradlew",
+      "gradlew__entry",
+      "gradlew_die",
+      "gradlew_warn"
+    ],
+    "10": [
+      "app_build_gradle"
+    ],
+    "11": [
+      "build_gradle"
+    ],
+    "12": [
+      "settings_gradle"
+    ]
+  },
+  "cohesion": {
+    "0": 0.15151515151515152,
+    "1": 0.14210526315789473,
+    "2": 0.18095238095238095,
+    "3": 0.18681318681318682,
+    "4": 0.2878787878787879,
+    "5": 0.2222222222222222,
+    "6": 0.2222222222222222,
+    "7": 0.25,
+    "8": 0.5333333333333333,
+    "9": 0.8333333333333334,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0
+  },
+  "gods": [
+    {
+      "id": "app_src_main_java_com_d2cfood_app_domain_models_userprofile",
+      "label": "UserProfile",
+      "degree": 15
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_data_repositories_authrepository",
+      "label": "AuthRepository",
+      "degree": 13
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firebaseauthrepository",
+      "label": "FirebaseAuthRepository",
+      "degree": 11
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_data_repositories_storerepository",
+      "label": "StoreRepository",
+      "degree": 10
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_mainactivity_mainactivity",
+      "label": "MainActivity",
+      "degree": 10
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_domain_models_store",
+      "label": "Store",
+      "degree": 8
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demoauthrepository",
+      "label": "DemoAuthRepository",
+      "degree": 8
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_data_firebase_firebaserepositories_firestorestorerepository",
+      "label": "FirestoreStoreRepository",
+      "degree": 7
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_domain_models_menuitem",
+      "label": "MenuItem",
+      "degree": 7
+    },
+    {
+      "id": "app_src_main_java_com_d2cfood_app_data_demo_demorepositories_demostorerepository",
+      "label": "DemoStoreRepository",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "MainActivity",
+      "target": "FirestoreStoreRepository",
+      "source_files": [
+        "app/src/main/java/com/d2cfood/app/MainActivity.kt",
+        "app/src/main/java/com/d2cfood/app/data/firebase/FirebaseRepositories.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "DemoStoreRepository",
+      "target": "StoreRepository",
+      "source_files": [
+        "app/src/main/java/com/d2cfood/app/data/demo/DemoRepositories.kt",
+        "app/src/main/java/com/d2cfood/app/data/Repositories.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "implements",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "D2CFoodApp()",
+      "target": "StoreRepository",
+      "source_files": [
+        "app/src/main/java/com/d2cfood/app/MainActivity.kt",
+        "app/src/main/java/com/d2cfood/app/data/Repositories.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "MainActivity",
+      "target": "StoreRepository",
+      "source_files": [
+        "app/src/main/java/com/d2cfood/app/MainActivity.kt",
+        "app/src/main/java/com/d2cfood/app/data/Repositories.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "DemoAuthRepository",
+      "target": "AuthRepository",
+      "source_files": [
+        "app/src/main/java/com/d2cfood/app/data/demo/DemoRepositories.kt",
+        "app/src/main/java/com/d2cfood/app/data/Repositories.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "implements",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `AuthRepository` connect `MainActivity.kt` to `FirebaseRepositories.kt`, `DemoRepositories.kt`, `UserProfile`?",
+      "why": "High betweenness centrality (0.077) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `BUSY`, `CLOSED`, `OPEN` to the rest of the system?",
+      "why": "7 weakly-connected nodes found - possible missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `MainActivity.kt` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.14210526315789473 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `UserProfile` connect `UserProfile` to `FirebaseRepositories.kt`, `DemoRepositories.kt`, `Role`?",
+      "why": "High betweenness centrality (0.071) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Role` connect `Role` to `MainActivity.kt`, `UserProfile`?",
+      "why": "High betweenness centrality (0.060) - this node is a cross-community bridge."
+    }
+  ]
+}
