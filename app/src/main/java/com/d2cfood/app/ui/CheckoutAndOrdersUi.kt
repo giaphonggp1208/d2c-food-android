@@ -1,13 +1,19 @@
 package com.d2cfood.app.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.d2cfood.app.data.MapRepository
 import com.d2cfood.app.data.RatingRepository
@@ -61,13 +67,31 @@ fun CheckoutDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Xác nhận đặt hàng") },
+        shape = RoundedCornerShape(20.dp),
+        containerColor = D2CColors.Surface,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Rounded.ReceiptLong, null, tint = D2CColors.Primary)
+                Text("Xác nhận đặt hàng", fontWeight = FontWeight.Bold)
+            }
+        },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text("Quán: ${store.name}", style = MaterialTheme.typography.titleSmall)
-                Spacer(Modifier.height(6.dp))
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = D2CColors.SurfaceVariant,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Storefront, null, tint = D2CColors.Primary, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("Quán: ${store.name}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
 
-                Text("Chọn nhanh tọa độ demo:", style = MaterialTheme.typography.bodySmall)
+                Text("Chọn nhanh tọa độ demo:", style = MaterialTheme.typography.labelMedium, color = D2CColors.OnSurfaceVariant)
+                Spacer(Modifier.height(4.dp))
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -79,6 +103,7 @@ fun CheckoutDialog(
                                 customerLocation = preset.point
                                 manualKmText = ""
                             },
+                            leadingIcon = { Icon(Icons.Rounded.LocationOn, null, Modifier.size(15.dp), tint = D2CColors.Primary) },
                             label = { Text(preset.label) },
                         )
                     }
@@ -89,19 +114,22 @@ fun CheckoutDialog(
                     value = address,
                     onValueChange = { address = it },
                     label = { Text("Địa chỉ nhận hàng") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Spacer(Modifier.height(6.dp))
-                OutlinedTextField(
-                    value = manualKmText,
-                    onValueChange = { manualKmText = it },
-                    label = { Text("Nhập km thủ công (tuỳ chọn, để trống = Haversine)") },
-                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = manualKmText,
+                    onValueChange = { manualKmText = it },
+                    label = { Text("Nhập km thủ công (trống = Haversine)") },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(10.dp))
 
-                Text("Đối tác vận chuyển:", style = MaterialTheme.typography.titleSmall)
+                SectionHeader("Đối tác vận chuyển", Icons.Rounded.LocalShipping)
+                Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("AhaMove (Mock)", "Lalamove (Mock)").forEach { p ->
                         FilterChip(
@@ -111,26 +139,45 @@ fun CheckoutDialog(
                         )
                     }
                 }
-                Text(
-                    "Báo giá ${shippingQuote.provider}: ${shippingQuote.distanceKm} km • ~${shippingQuote.etaMinutes} phút • Phí ${shippingQuote.fee}đ",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(Modifier.height(8.dp))
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = D2CColors.BlueBg,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        "Báo giá ${shippingQuote.provider}: ${shippingQuote.distanceKm} km • ~${shippingQuote.etaMinutes} phút • Phí ${formatVnd(shippingQuote.fee)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = D2CColors.BlueText,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
 
-                Text("Phương thức thanh toán:", style = MaterialTheme.typography.titleSmall)
+                SectionHeader("Phương thức thanh toán", Icons.Rounded.Payments)
+                Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(
-                        selected = paymentMethod == PaymentMethod.COD,
-                        onClick = { paymentMethod = PaymentMethod.COD },
-                    )
-                    Text("COD (Tiền mặt)")
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { paymentMethod = PaymentMethod.COD },
+                    ) {
+                        RadioButton(
+                            selected = paymentMethod == PaymentMethod.COD,
+                            onClick = { paymentMethod = PaymentMethod.COD },
+                        )
+                        Text("COD (Tiền mặt)", style = MaterialTheme.typography.bodyMedium)
+                    }
                     Spacer(Modifier.width(12.dp))
-                    RadioButton(
-                        selected = paymentMethod == PaymentMethod.PREPAID_MOCK,
-                        onClick = { paymentMethod = PaymentMethod.PREPAID_MOCK },
-                    )
-                    Text("Trả trước (Mock)")
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { paymentMethod = PaymentMethod.PREPAID_MOCK },
+                    ) {
+                        RadioButton(
+                            selected = paymentMethod == PaymentMethod.PREPAID_MOCK,
+                            onClick = { paymentMethod = PaymentMethod.PREPAID_MOCK },
+                        )
+                        Text("Trả trước (Mock)", style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
                 Spacer(Modifier.height(6.dp))
 
@@ -138,35 +185,52 @@ fun CheckoutDialog(
                     value = deliveryNote,
                     onValueChange = { deliveryNote = it },
                     label = { Text("Ghi chú giao hàng") },
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(10.dp))
-                HorizontalDivider()
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(12.dp))
 
-                Text("Tạm tính (${items.sumOf { it.quantity }} món): ${orderQuote.subtotal}đ")
-                if (appliedVoucher != null) {
-                    Text("Voucher (${appliedVoucher.code}): -${orderQuote.discountAmount}đ")
-                } else {
-                    Text("Giảm giá: -${orderQuote.discountAmount}đ")
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = D2CColors.PrimaryContainer.copy(alpha = 0.45f),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Tạm tính (${items.sumOf { it.quantity }} món)")
+                            Text(formatVnd(orderQuote.subtotal))
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(if (appliedVoucher != null) "Voucher (${appliedVoucher.code})" else "Giảm giá")
+                            Text("-${formatVnd(orderQuote.discountAmount)}", color = D2CColors.Secondary)
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Phí giao hàng")
+                            Text(formatVnd(orderQuote.shippingFee))
+                        }
+                        HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Tổng thanh toán", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(formatVnd(orderQuote.total), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = D2CColors.Primary)
+                        }
+                    }
                 }
-                Text("Phí giao hàng: ${orderQuote.shippingFee}đ")
-                Text("Tổng thanh toán: ${orderQuote.total}đ", style = MaterialTheme.typography.titleMedium)
 
                 if (error != null) {
-                    Spacer(Modifier.height(6.dp))
-                    Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    Spacer(Modifier.height(8.dp))
+                    Text(error, color = D2CColors.Error, style = MaterialTheme.typography.bodySmall)
                 }
             }
         },
         confirmButton = {
             Button(
                 enabled = !busy && address.isNotBlank() && items.isNotEmpty(),
+                shape = RoundedCornerShape(12.dp),
                 onClick = {
                     onPlaceOrder(address.trim(), customerLocation, deliveryNote.trim(), paymentMethod, shippingQuote, orderQuote)
                 },
             ) {
-                Text(if (busy) "Đang tạo đơn…" else "Đặt hàng (${orderQuote.total}đ)")
+                Text(if (busy) "Đang tạo đơn…" else "Đặt hàng (${formatVnd(orderQuote.total)})", fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -190,44 +254,72 @@ fun CustomerOrdersDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Đơn hàng của tôi (${orders.size})") },
+        shape = RoundedCornerShape(20.dp),
+        containerColor = D2CColors.Surface,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Rounded.ReceiptLong, null, tint = D2CColors.Primary)
+                Text("Đơn hàng của tôi (${orders.size})", fontWeight = FontWeight.Bold)
+            }
+        },
         text = {
             if (orders.isEmpty()) {
-                Text("Bạn chưa có đơn hàng nào.")
+                Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Icons.Rounded.ReceiptLong, null, tint = D2CColors.OnSurfaceVariant, modifier = Modifier.size(44.dp))
+                        Spacer(Modifier.height(8.dp))
+                        Text("Bạn chưa có đơn hàng nào.", color = D2CColors.OnSurfaceVariant)
+                    }
+                }
             } else {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     orders.forEach { order ->
                         val existingRating = ratingRepository.ratingForOrder(order.id).collectAsState(null).value
-                        Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                            Column(Modifier.padding(10.dp)) {
-                                Text("Đơn #${order.id.take(8)} • ${order.storeName}", style = MaterialTheme.typography.titleSmall)
-                                Text("Trạng thái bếp: ${order.orderStatus.name}")
-                                Text("Vận chuyển: ${ShippingLifecycle.label(order.shippingStatus)}")
-                                Text("Thanh toán: ${order.paymentMethod.name} (${order.paymentStatus.name})")
-                                Text("Địa chỉ: ${order.customerAddress}", style = MaterialTheme.typography.bodySmall)
+                        ElevatedCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = CardDefaults.elevatedCardColors(containerColor = D2CColors.SurfaceVariant),
+                        ) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                    Text("#${order.id.take(8)} • ${order.storeName}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                    OrderStatusPill(order.orderStatus)
+                                }
+                                Text("Vận chuyển: ${ShippingLifecycle.label(order.shippingStatus)}", style = MaterialTheme.typography.bodySmall, color = D2CColors.Primary, fontWeight = FontWeight.Medium)
+                                Text("Thanh toán: ${order.paymentMethod.name} (${order.paymentStatus.name})", style = MaterialTheme.typography.bodySmall, color = D2CColors.OnSurfaceVariant)
+                                Text("Địa chỉ: ${order.customerAddress}", style = MaterialTheme.typography.bodySmall, color = D2CColors.OnSurfaceVariant)
                                 order.driver?.takeIf { it.name.isNotBlank() }?.let { d ->
                                     Text("Tài xế: ${d.name} • ${d.phone} (${d.plateNumber})", style = MaterialTheme.typography.bodySmall)
                                 }
                                 if (order.rejectReason.isNotBlank()) {
-                                    Text("Lý do từ chối: ${order.rejectReason}", color = MaterialTheme.colorScheme.error)
+                                    Text("Lý do từ chối: ${order.rejectReason}", color = D2CColors.Error, style = MaterialTheme.typography.bodySmall)
                                 }
-                                Text("Tổng tiền: ${order.total}đ", style = MaterialTheme.typography.titleSmall)
+                                Text("Tổng tiền: ${formatVnd(order.total)}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = D2CColors.Primary)
                                 existingRating?.let { r ->
-                                    Text("Đánh giá của bạn: ${r.stars}★ ${if (r.comment.isNotBlank()) "— ${r.comment}" else ""}", style = MaterialTheme.typography.bodySmall)
+                                    Text(
+                                        "★ Đánh giá của bạn: ${r.stars}★ ${if (r.comment.isNotBlank()) "— ${r.comment}" else ""}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = D2CColors.AmberText,
+                                        fontWeight = FontWeight.Medium,
+                                    )
                                 }
 
-                                Spacer(Modifier.height(6.dp))
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    OutlinedButton(onClick = { trackingOrder = order }) {
+                                Spacer(Modifier.height(4.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    OutlinedButton(onClick = { trackingOrder = order }, shape = RoundedCornerShape(10.dp)) {
+                                        Icon(Icons.Rounded.Map, null, Modifier.size(16.dp))
+                                        Spacer(Modifier.width(4.dp))
                                         Text("Theo dõi")
                                     }
                                     if (order.orderStatus == OrderStatus.COMPLETED) {
                                         if (existingRating == null) {
-                                            OutlinedButton(onClick = { ratingTarget = order }) {
+                                            OutlinedButton(onClick = { ratingTarget = order }, shape = RoundedCornerShape(10.dp)) {
+                                                Icon(Icons.Rounded.Star, null, Modifier.size(16.dp), tint = D2CColors.GoldStar)
+                                                Spacer(Modifier.width(4.dp))
                                                 Text("Đánh giá")
                                             }
                                         }
-                                        Button(onClick = { onReorder(order) }) {
+                                        Button(onClick = { onReorder(order) }, shape = RoundedCornerShape(10.dp)) {
                                             Text("Đặt lại")
                                         }
                                     }

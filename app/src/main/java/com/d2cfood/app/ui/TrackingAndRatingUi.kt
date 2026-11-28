@@ -4,12 +4,16 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
@@ -41,29 +45,56 @@ fun OrderTrackingDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Theo dõi đơn #${order.id.take(8)}") },
+        shape = RoundedCornerShape(20.dp),
+        containerColor = D2CColors.Surface,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Rounded.LocalShipping, null, tint = D2CColors.Primary)
+                Text("Theo dõi đơn #${order.id.take(8)}", fontWeight = FontWeight.Bold)
+            }
+        },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(
-                    ShippingLifecycle.label(order.shippingStatus),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text("Khoảng cách ước tính: $distanceKm km", style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(8.dp))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        ShippingLifecycle.label(order.shippingStatus),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = D2CColors.Primary,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    StatusPill(
+                        text = "$distanceKm km",
+                        bgColor = D2CColors.BlueBg,
+                        textColor = D2CColors.BlueText,
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
 
                 // Map tracking canvas (MapRepository adapter; VIETMAP Tilemap SDK drop-in ready)
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(160.dp)
-                        .background(Color(0xFFEFF4F0), RoundedCornerShape(12.dp))
+                        .height(175.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xFFEAF2EC))
                         .padding(12.dp)
                 ) {
                     Canvas(Modifier.fillMaxSize()) {
-                        val start = Offset(size.width * 0.12f, size.height * 0.72f)
-                        val end = Offset(size.width * 0.88f, size.height * 0.28f)
+                        // Subtle map street grid
+                        val gridColor = Color(0xFFD5E4D8)
+                        for (i in 1..4) {
+                            val y = size.height * (i / 5f)
+                            drawLine(gridColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 2f)
+                            val x = size.width * (i / 5f)
+                            drawLine(gridColor, Offset(x, 0f), Offset(x, size.height), strokeWidth = 2f)
+                        }
+
+                        val start = Offset(size.width * 0.14f, size.height * 0.72f)
+                        val end = Offset(size.width * 0.86f, size.height * 0.26f)
                         val driverPos = Offset(
                             x = start.x + (end.x - start.x) * progress,
                             y = start.y + (end.y - start.y) * progress,
@@ -78,51 +109,91 @@ fun OrderTrackingDialog(
                         )
                         // Completed segment
                         drawLine(
-                            color = Color(0xFF2E7D32),
+                            color = Color(0xFF2D9F5D),
                             start = start,
                             end = driverPos,
                             strokeWidth = 8f,
                         )
                         // Store marker
-                        drawCircle(color = Color(0xFFD84315), radius = 14f, center = start)
+                        drawCircle(color = Color(0xFFE85D04), radius = 16f, center = start)
+                        drawCircle(color = Color.White, radius = 6f, center = start)
                         // Customer marker
-                        drawCircle(color = Color(0xFF1565C0), radius = 14f, center = end)
+                        drawCircle(color = Color(0xFF1565C0), radius = 16f, center = end)
+                        drawCircle(color = Color.White, radius = 6f, center = end)
                         // Driver marker
                         if (progress > 0f) {
-                            drawCircle(color = Color(0xFF2E7D32), radius = 18f, center = driverPos)
-                            drawCircle(color = Color.White, radius = 7f, center = driverPos)
+                            drawCircle(color = Color(0x332D9F5D), radius = 28f, center = driverPos)
+                            drawCircle(color = Color(0xFF2D9F5D), radius = 16f, center = driverPos)
+                            drawCircle(color = Color.White, radius = 6f, center = driverPos)
                         }
                     }
-                    Text("Quán", style = MaterialTheme.typography.labelSmall, modifier = Modifier.align(Alignment.BottomStart))
-                    Text("Khách", style = MaterialTheme.typography.labelSmall, modifier = Modifier.align(Alignment.TopEnd))
+                    StatusPill(
+                        text = "Quán",
+                        bgColor = D2CColors.Primary,
+                        textColor = D2CColors.OnPrimary,
+                        modifier = Modifier.align(Alignment.BottomStart),
+                    )
+                    StatusPill(
+                        text = "Khách",
+                        bgColor = Color(0xFF1565C0),
+                        textColor = Color.White,
+                        modifier = Modifier.align(Alignment.TopEnd),
+                    )
                 }
+                Spacer(Modifier.height(4.dp))
                 Text(
                     "Tọa độ tài xế: ${"%.4f".format(driverLoc.lat)}, ${"%.4f".format(driverLoc.lng)}",
                     style = MaterialTheme.typography.bodySmall,
+                    color = D2CColors.OnSurfaceVariant,
                 )
 
                 order.driver?.takeIf { it.name.isNotBlank() }?.let { d ->
-                    Spacer(Modifier.height(8.dp))
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(10.dp)) {
-                            Text("Thông tin tài xế", style = MaterialTheme.typography.titleSmall)
-                            Text("Tên: ${d.name}")
-                            Text("SĐT: ${d.phone}")
-                            Text("Biển số: ${d.plateNumber}")
+                    Spacer(Modifier.height(10.dp))
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = D2CColors.SurfaceVariant,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                Modifier.size(40.dp).clip(CircleShape).background(D2CColors.SecondaryContainer),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(Icons.Rounded.TwoWheeler, null, tint = D2CColors.Secondary)
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Column {
+                                Text(d.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                Text("${d.phone} • ${d.plateNumber}", style = MaterialTheme.typography.bodySmall, color = D2CColors.OnSurfaceVariant)
+                            }
                         }
                     }
                 }
 
-                Spacer(Modifier.height(10.dp))
-                Text("Tiến độ giao hàng:", style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(12.dp))
+                SectionHeader("Tiến độ giao hàng", Icons.Rounded.Timeline)
+                Spacer(Modifier.height(6.dp))
                 steps.forEach { (st, label) ->
                     val reached = ShippingLifecycle.progressFraction(order.shippingStatus) >= ShippingLifecycle.progressFraction(st)
-                    val mark = if (reached) "✓" else "○"
-                    Text(
-                        "$mark $label",
-                        color = if (reached) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = if (order.shippingStatus == st) FontWeight.Bold else FontWeight.Normal,
-                    )
+                    val current = order.shippingStatus == st
+                    Row(
+                        modifier = Modifier.padding(vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = if (reached) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                            contentDescription = null,
+                            tint = if (reached) D2CColors.Secondary else D2CColors.Outline,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = label,
+                            color = if (reached) D2CColors.OnSurface else D2CColors.OnSurfaceVariant,
+                            fontWeight = if (current) FontWeight.Bold else FontWeight.Normal,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                 }
             }
         },
@@ -141,32 +212,52 @@ fun RatingDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Đánh giá đơn #${order.id.take(8)}") },
+        shape = RoundedCornerShape(20.dp),
+        containerColor = D2CColors.Surface,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Rounded.Star, null, tint = D2CColors.GoldStar)
+                Text("Đánh giá đơn #${order.id.take(8)}", fontWeight = FontWeight.Bold)
+            }
+        },
         text = {
             Column {
-                Text("Chấm điểm (1–5 sao):", style = MaterialTheme.typography.titleSmall)
-                Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Chấm điểm trải nghiệm của bạn:", style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                ) {
                     (1..5).forEach { s ->
-                        FilterChip(
-                            selected = stars == s,
-                            onClick = { stars = s },
-                            label = { Text("$s★") },
-                        )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            IconButton(onClick = { stars = s }) {
+                                Icon(
+                                    imageVector = if (s <= stars) Icons.Rounded.Star else Icons.Rounded.StarBorder,
+                                    contentDescription = "$s sao",
+                                    tint = if (s <= stars) D2CColors.GoldStar else D2CColors.OnSurfaceVariant,
+                                    modifier = Modifier.size(34.dp),
+                                )
+                            }
+                            Text("$s★", style = MaterialTheme.typography.labelSmall, color = D2CColors.OnSurfaceVariant)
+                        }
                     }
                 }
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(10.dp))
                 OutlinedTextField(
                     value = comment,
                     onValueChange = { comment = it },
                     label = { Text("Nhận xét của bạn") },
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
         confirmButton = {
-            Button(onClick = { onSubmit(stars, comment.trim()) }) {
-                Text("Gửi đánh giá")
+            Button(
+                shape = RoundedCornerShape(12.dp),
+                onClick = { onSubmit(stars, comment.trim()) },
+            ) {
+                Text("Gửi đánh giá", fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Huỷ") } },
