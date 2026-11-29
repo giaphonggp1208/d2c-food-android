@@ -1,49 +1,63 @@
-# D2C Food — Nhịp 1 (Xương sống)
+# D2C Food — Nền tảng đặt món & điều phối giao hàng (D2C F&B)
 
-Android Kotlin + Jetpack Compose, Firebase Spark (Auth + Firestore, no Cloud Functions, no billing).
+Android Kotlin + Jetpack Compose, Firebase Spark (Auth + Firestore, không Cloud Functions, không billing).
 
-## Layout
+## Tính năng (Must M1–M13)
+- Menu theo nhóm + tùy biến chọn 1/chọn nhiều, voucher %/tiền cố định.
+- Giỏ hàng tách dòng theo cấu hình, tính tiền minh bạch (giảm giá không trừ phí ship).
+- Báo giá ship theo địa chỉ + khoảng cách (Haversine / nhập km), COD & thanh toán trước (giả lập).
+- Quán: chuông đơn mới, xác nhận, màn bếp nổi bật ghi chú, từ chối + hoàn tiền.
+- Trạng thái quán (Mở/Bận/Đóng) + lịch, gọi shipper (mock), theo dõi giao hàng, notification từng mốc.
+- Đánh giá 1–5 sao + nhận xét, đặt lại đơn.
 
-- `app/` — `:app` module
-  - `domain/` — models + `PricingCalculator` (pure, unit-tested)
-  - `data/firebase/` — `FirebaseAuthRepository` (Email/Password, bootstraps `users/{uid}` CUSTOMER), `FirestoreStoreRepository` (realtime Store/Menu reads)
-  - `data/demo/` — in-memory repositories used when no Firebase project is configured
-  - `ui`/`MainActivity.kt` — role-based navigation: Customer / Store Owner (STORE_OWNER is Admin-seeded; the client cannot self-elevate — enforced by rules)
-- `firestore.rules` — full §7.3 ruleset (users/stores/menu/vouchers+redemptions/orders/lines/ratings, 3 state machines, money lock, P0-E payment pairs)
-- `firebase-tests/` — §7.4 rules tests (mocha + `@firebase/rules-unit-testing` v3, runs against the local Firestore emulator)
-- `firebase.json` / `firestore.indexes.json` — emulator + rules deployment config
+## Cấu trúc
+- `app/src/main/java/com/d2cfood/app/domain` — model + `PricingCalculator`, `VoucherValidator`, `HaversineCalculator` (pure, unit-tested).
+- `app/src/main/java/com/d2cfood/app/data` — repository contracts + Firebase impl + demo fallback + `MockShippingProvider`.
+- `app/src/main/java/com/d2cfood/app/ui` — Compose screens (Menu/Cart/Checkout/Orders/Tracking/Rating, Store owner dashboard).
+- `firestore.rules` — rules §7.3 (3 state machine, money lock, P0-E).
+- `firebase-tests/` — rules tests (mocha + emulator).
 
 ## Build (Android)
-
-Requires JDK 17 (e.g. `D:\Android\jdk-17`) and `local.properties` → `sdk.dir=D:/Android/Sdk` (forward slashes — Windows SDK path validation rejects backslash-doubled entries):
+Yêu cầu JDK 17 và Android SDK. Tạo `local.properties`:
+```
+sdk.dir=D:/Android/Sdk
+```
+(forward slashes).
 
 ```powershell
 $env:JAVA_HOME='D:\Android\jdk-17'; $env:ANDROID_HOME='D:\Android\Sdk'
-gradle :app:testDebugUnitTest :app:assembleDebug   # or Android Studio: open project, Run
+gradle :app:testDebugUnitTest :app:assembleDebug
 ```
+APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
-Output: `app/build/outputs/apk/debug/app-debug.apk`.
+Hoặc mở project trong Android Studio → Run.
 
-## Firebase Emulator Suite tests (§7.4)
+## Chạy app
+- Nếu có `app/google-services.json`: dùng Firebase thật (Auth + Firestore).
+- Nếu không: tự chuyển sang demo mode (in-memory) — UI vẫn chạy đầy đủ, dữ liệu không lưu.
 
-Uses portable Node in `tools/node-v20.18.0-win-x64/` and `firebase-tools` (needs JDK 21 — available at `~/.gradle/jdks/eclipse_adoptium-21-amd64-windows.2`). Two terminals:
+## Unit test (domain)
+```powershell
+gradle :app:testDebugUnitTest
+```
+14 test: `PricingCalculatorTest`, `VoucherAndCartTest`, `ShippingAndOrderTest`.
+
+## Firebase Emulator Suite (rules §7.4)
+Cần Node + firebase-tools + JDK 21.
 
 ```powershell
-# terminal 1 — emulator (JDK 21 on PATH/JAVA_HOME)
+# terminal 1
 $env:JAVA_HOME='C:\Users\ADMIN\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2'
-D:\Android-Final\tools\node-v20.18.0-win-x64\node.exe ... # npx firebase-tools emulators:start --only firestore --project demo-d2cfood --config firebase.json
+firebase emulators:start --only firestore --project demo-d2cfood
 
-# terminal 2 — tests (emulator must be running)
-cd D:\Android-Final\firebase-tests
-D:\Android-Final\tools\node-v20.18.0-win-x64\npx.cmd mocha rules.test.js
+# terminal 2
+cd firebase-tests
+npx mocha rules.test.js
 ```
+29 test pass (§7.4.1–§7.4.4).
 
-## Known engine quirk (verified in this environment)
+## Quirk đã biết
+`get()/getAfter()` trên emulator trả object chỉ có `.data`/`.id` — không có `.exists`. Rules dùng `.data != null`.
 
-`get()/getAfter()` in rules v2 on the current emulator return objects exposing **only `.data` and `.id`** — the `.exists` property throws `evaluation error` (and the design doc §7.3 writes `.exists`). This project's `firestore.rules` uses the equivalent `.data != null`.
-
-## Blockers (need user/team input)
-
-1. **No `google-services.json`** — the app compiles and the demo repositories drive the UI, but live Auth/Firestore requires a Firebase project. Create a Spark project, enable Email/Password, place `google-services.json` in `app/`, then the Firebase repositories activate automatically (see `MainActivity.useFirebase`).
-2. §7.4.5 (local notifications foreground/background) is Nhịp 4 — not in Nhịp 1 scope.
-3. Voucher concurrency "5 parallel customers" stress test (§7.4.3 last item) — the rules enforce the `usedCount == resource.usedCount + 1 && <= maxUses` delta; a true 5-way race check would need the `firestore.runTransaction` retry loop in the app (Nhịp 2).
+## Giới hạn (Won't have)
+Không có Cloud Functions, shipper thật, cổng thanh toán thật, server push, upload ảnh (Spark). Vận chuyển là mock; bản đồ là canvas fallback (VIETMAP SDK chưa tích hợp).
